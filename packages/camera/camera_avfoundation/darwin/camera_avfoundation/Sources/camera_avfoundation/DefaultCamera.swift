@@ -174,8 +174,11 @@ final class DefaultCamera: NSObject, Camera {
       inputPorts: captureVideoInput.ports,
       output: captureVideoOutput.avOutput)
 
+    // Cinefly fork: front camera frames are not mirrored, so recordings show the scene as others
+    // see it and text in them reads correctly. The app mirrors its own preview, which then turns
+    // with the phone like a mirror. Upstream mirrors front camera frames here. See FORK.md.
     if captureDevice.position == .front {
-      connection.isVideoMirrored = true
+      connection.isVideoMirrored = false
     }
 
     return (captureVideoInput, captureVideoOutput, connection)
